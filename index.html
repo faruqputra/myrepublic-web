@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MyRepublic — Internet Super Cepat</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --purple-deep: #1a0533;
+  --purple-mid: #3d0d7a;
+  --purple-vivid: #7c3aed;
+  --purple-glow: #a855f7;
+  --purple-soft: #e9d5ff;
+  --gold: #f59e0b;
+  --gold-light: #fcd34d;
+  --green-wa: #25d366;
+  --green-wa-dark: #128c7e;
+  --white: #ffffff;
+  --off-white: #faf8ff;
+  --text-muted: #a78bca;
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(255,255,255,0.1);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--purple-deep);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  background: rgba(26,5,51,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--white), var(--purple-soft));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--gold); -webkit-text-fill-color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color var(--transition);
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--green-wa);
+  color: white !important;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 500 !important;
+  transition: transform var(--transition), box-shadow var(--transition) !important;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  color: white !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 6% 80px;
+  overflow: hidden;
+}
+
+/* Orb blobs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.orb-1 { width: 600px; height: 600px; background: rgba(124,58,237,0.3); top: -100px; right: -100px; }
+.orb-2 { width: 400px; height: 400px; background: rgba(168,85,247,0.2); bottom: -80px; left: -80px; }
+.orb-3 { width: 300px; height: 300px; background: rgba(245,158,11,0.12); top: 40%; left: 35%; }
+
+/* Grid lines */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,158,11,0.15);
+  border: 1px solid rgba(245,158,11,0.3);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 50px;
+  margin-bottom: 28px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 7px; height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero-text h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+.hero-text h1 .line-accent {
+  background: linear-gradient(90deg, var(--purple-glow), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-text p {
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 460px;
+  font-weight: 300;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.btn-wa {
+  background: var(--green-wa);
+  color: white;
+  box-shadow: 0 0 0 0 rgba(37,211,102,0.5);
+  animation: wa-pulse 2.5s infinite;
+}
+
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+.btn-wa:hover { transform: translateY(-3px); background: #1fb856; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-3px);
+}
+
+/* Hero visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.speed-widget {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  max-width: 340px;
+  width: 100%;
+  position: relative;
+}
+
+.speed-widget::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(124,58,237,0.5), rgba(245,158,11,0.3), transparent);
+  z-index: -1;
+}
+
+.speed-ring {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.speed-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.speed-ring circle.track {
+  fill: none;
+  stroke: rgba(255,255,255,0.07);
+  stroke-width: 8;
+}
+
+.speed-ring circle.fill {
+  fill: none;
+  stroke: url(#speedGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 100;
+  animation: fillRing 2s ease-out forwards;
+}
+
+@keyframes fillRing {
+  from { stroke-dashoffset: 502; }
+  to { stroke-dashoffset: 100; }
+}
+
+.speed-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.speed-number {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 42px;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--white), var(--purple-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.speed-unit {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.speed-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.speed-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.speed-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-pill {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-pill .val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--purple-soft);
+}
+
+.stat-pill .lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Float cards */
+.float-card {
+  position: absolute;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 13px;
+  white-space: nowrap;
+  animation: floatUp 3.5s ease-in-out infinite;
+}
+
+.float-card.top-right {
+  top: -20px; right: -40px;
+  animation-delay: 0s;
+}
+
+.float-card.bottom-left {
+  bottom: 10px; left: -50px;
+  animation-delay: 1.5s;
+}
+
+@keyframes floatUp {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-card .fc-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gold-light);
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 40px 6%;
+}
+
+.stats-bar-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.stat-item .num {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--white), var(--purple-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-item .desc {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(124,58,237,0.2);
+  border: 1px solid rgba(124,58,237,0.4);
+  color: var(--purple-soft);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.section-header h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 300;
+}
+
+/* ── PACKAGES ── */
+.packages-section {
+  padding: 100px 6%;
+}
+
+.packages-inner {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.pkg-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  position: relative;
+  transition: var(--transition);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.pkg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), transparent);
+  opacity: 0;
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.pkg-card:hover {
+  border-color: rgba(124,58,237,0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.3);
+}
+
+.pkg-card:hover::before { opacity: 1; }
+
+.pkg-card.featured {
+  border-color: var(--gold);
+  background: rgba(245,158,11,0.05);
+  transform: scale(1.02);
+}
+
+.pkg-card.featured::before {
+  background: linear-gradient(135deg, rgba(245,158,11,0.1), transparent);
+  opacity: 1;
+}
+
+.pkg-card.featured:hover { transform: scale(1.02) translateY(-6px); }
+
+.pkg-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: var(--gold);
+  color: #1a0533;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.pkg-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.pkg-speed {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.pkg-unit {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.pkg-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 20px 0;
+}
+
+.pkg-price {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.pkg-price span {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.pkg-features {
+  list-style: none;
+  margin-top: 18px;
+}
+
+.pkg-features li {
+  font-size: 13px;
+  color: var(--text-muted);
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pkg-features li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: rgba(37,211,102,0.15);
+  border: 1px solid rgba(37,211,102,0.3);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='%2325d366' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+}
+
+.pkg-btn {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: var(--transition);
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.pkg-btn:hover {
+  background: var(--purple-vivid);
+  border-color: var(--purple-vivid);
+}
+
+.pkg-card.featured .pkg-btn {
+  background: var(--gold);
+  color: #1a0533;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.pkg-card.featured .pkg-btn:hover { background: var(--gold-light); }
+
+/* ── WHY US ── */
+.why-section {
+  padding: 0 6% 100px;
+}
+
+.why-inner {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.why-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple-vivid), var(--purple-glow));
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+
+.why-card:hover { transform: translateY(-6px); border-color: rgba(124,58,237,0.4); }
+.why-card:hover::after { transform: scaleX(1); }
+
+.why-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.why-card h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.why-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── CTA ── */
+.cta-section {
+  padding: 0 6% 100px;
+}
+
+.cta-box {
+  max-width: 1200px;
+  margin: auto;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: var(--radius-xl);
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: rgba(168,85,247,0.1);
+  border-radius: 50%;
+  top: -200px;
+  right: -100px;
+  pointer-events: none;
+}
+
+.cta-box::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(245,158,11,0.08);
+  border-radius: 50%;
+  bottom: -120px;
+  left: -60px;
+  pointer-events: none;
+}
+
+.cta-box h2 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 4vw, 50px);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-box p {
+  color: var(--text-muted);
+  font-size: 16px;
+  margin-bottom: 36px;
+  font-weight: 300;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-purple {
+  background: var(--purple-vivid);
+  color: white;
+  border: 1px solid transparent;
+}
+
+.btn-purple:hover {
+  background: #6d28d9;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(124,58,237,0.4);
+}
+
+/* ── FOOTER ── */
+footer {
+  background: rgba(0,0,0,0.3);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 50px 6% 30px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand .nav-logo { display: block; margin-bottom: 14px; }
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 280px;
+}
+
+.footer-col h5 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color var(--transition);
+}
+
+.footer-col ul li a:hover { color: var(--white); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── FLOAT WA ── */
+.wa-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 60px;
+  height: 60px;
+  background: var(--green-wa);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  text-decoration: none;
+  z-index: 999;
+  box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  transition: var(--transition);
+  animation: wa-pulse 2.5s infinite;
+}
+
+.wa-fab:hover { transform: scale(1.1); }
+
+/* ── MOBILE NAV ── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,5,51,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  color: white;
+  text-decoration: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.mobile-menu .close-btn {
+  position: absolute;
+  top: 22px; right: 24px;
+  font-size: 30px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-text p { margin: 0 auto 40px; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { display: none; }
+  .stats-bar-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .cta-box { padding: 50px 28px; }
+}
+
+@media (max-width: 500px) {
+  .stats-bar-inner { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .pkg-card.featured { transform: scale(1); }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+
+/* ── SCROLL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">My<span>Republic</span></a>
+  <ul class="nav-links">
+    <li><a href="#paket">Paket</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="https://wa.me/6287754101365?text=Halo%20saya%20mau%20pasang%20wifi%20MyRepublic" class="nav-cta">📲 Pasang Sekarang</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="close-btn" onclick="toggleMenu()">✕</span>
+  <a href="#paket" onclick="toggleMenu()">Paket</a>
+  <a href="#keunggulan" onclick="toggleMenu()">Keunggulan</a>
+  <a href="https://wa.me/6287754101365?text=Halo%20saya%20mau%20pasang%20wifi%20MyRepublic" onclick="toggleMenu()">Pasang Sekarang</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">⚡ Full Fiber Optic — Anti Lemot</div>
+      <h1>
+        Internet<br>
+        <span class="line-accent">Super Cepat</span><br>
+        tanpa batas
+      </h1>
+      <p>Nikmati koneksi unlimited stabil dari 10 Mbps hingga 1 Gbps. Cocok untuk streaming, gaming, dan kerja dari rumah.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/6287754101365?text=Halo%20saya%20mau%20pasang%20wifi%20MyRepublic" class="btn btn-wa">
+          📲 Pasang Sekarang
+        </a>
+        <a href="#paket" class="btn btn-outline">Lihat Paket →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-card top-right">
+        <div class="fc-val">1 Gbps</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Kecepatan Maks</div>
+      </div>
+      <div class="speed-widget">
+        <div class="speed-ring">
+          <svg viewBox="0 0 180 180">
+            <defs>
+              <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#7c3aed"/>
+                <stop offset="100%" style="stop-color:#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <circle class="track" cx="90" cy="90" r="80"/>
+            <circle class="fill" cx="90" cy="90" r="80"/>
+          </svg>
+          <div class="speed-center">
+            <div class="speed-number">200</div>
+            <div class="speed-unit">Mbps</div>
+          </div>
+        </div>
+        <div class="speed-label">Paket NEO</div>
+        <div class="speed-sub">Paling populer & terlaris 🔥</div>
+        <div class="speed-stats">
+          <div class="stat-pill">
+            <div class="val">0ms</div>
+            <div class="lbl">Latency</div>
+          </div>
+          <div class="stat-pill">
+            <div class="val">99.9%</div>
+            <div class="lbl">Uptime</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card bottom-left">
+        <div class="fc-val" style="color:var(--green-wa);">✓ Aktif</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Koneksi Stabil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item reveal">
+      <div class="num">50K+</div>
+      <div class="desc">Pelanggan aktif</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="num">99.9%</div>
+      <div class="desc">Uptime garansi</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="num">1 Gbps</div>
+      <div class="desc">Kecepatan tertinggi</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="num">24/7</div>
+      <div class="desc">Support pelanggan</div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="paket">
+  <div class="packages-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Pilihan Paket</div>
+      <h2>Temukan Paket<br>yang Tepat Untukmu</h2>
+      <p>Dari kebutuhan dasar hingga ultra-cepat — semua tersedia</p>
+    </div>
+
+    <div class="packages-grid">
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Ring</div>
+        <div class="pkg-speed">10 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp110.000 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20RING%2010Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Eco</div>
+        <div class="pkg-speed">15 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp166.500 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20ECO%2015Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Jet</div>
+        <div class="pkg-speed">20 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp205.350 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20JET%2020Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card featured reveal">
+        <div class="pkg-badge">🔥 Terlaris</div>
+        <div class="pkg-name">Neo</div>
+        <div class="pkg-speed">200 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp233.100 <span>/ bulan</span></div>
+        <ul class="pkg-features">
+          <li>Free Upgrade 6 Bulan</li>
+          <li>Streaming Ultra HD</li>
+          <li>Gaming Ping Rendah</li>
+        </ul>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20NEO%20200Mbps" class="pkg-btn">Pilih Paket Ini</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Velo</div>
+        <div class="pkg-speed">300 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp277.500 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20VELO%20300Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Nexus</div>
+        <div class="pkg-speed">400 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp333.000 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20NEXUS%20400Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Prime</div>
+        <div class="pkg-speed">500 <span class="pkg-unit">Mbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp555.000 <span>/ bulan</span></div>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20PRIME%20500Mbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Ultra</div>
+        <div class="pkg-speed">1 <span class="pkg-unit">Gbps</span></div>
+        <div class="pkg-divider"></div>
+        <div class="pkg-price">Rp943.500 <span>/ bulan</span></div>
+        <ul class="pkg-features">
+          <li>Kecepatan Penuh 1000 Mbps</li>
+          <li>Untuk Bisnis & Kantor</li>
+        </ul>
+        <a href="https://wa.me/6287754101365?text=Saya%20mau%20pasang%20paket%20ULTRA%201Gbps" class="pkg-btn">Pilih Paket</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="keunggulan">
+  <div class="why-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">Keunggulan Kami</div>
+      <h2>Kenapa Pilih<br>MyRepublic?</h2>
+      <p>Teknologi terbaik untuk pengalaman internet tanpa batas</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">⚡</div>
+        <h4>Unlimited Tanpa FUP</h4>
+        <p>Internet tanpa batas kuota, tidak ada throttling setelah pemakaian tertentu.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🚀</div>
+        <h4>Koneksi Super Stabil</h4>
+        <p>Teknologi fiber optic memastikan koneksi stabil 24 jam tanpa gangguan.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🎮</div>
+        <h4>Gaming Anti Lag</h4>
+        <p>Ping rendah dan latency minimal untuk pengalaman gaming online terbaik.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📡</div>
+        <h4>Full Fiber Optic</h4>
+        <p>Infrastruktur fiber optic modern yang menjamin kecepatan upload dan download maksimal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box reveal">
+    <h2>Siap Upgrade<br>Internet Kamu? 🚀</h2>
+    <p>Hubungi sales resmi MyRepublic sekarang dan dapatkan penawaran terbaik hari ini</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/6287754101365?text=Halo%20saya%20ingin%20pasang%20wifi%20MyRepublic" class="btn btn-wa">
+        📲 Chat WhatsApp Sekarang
+      </a>
+      <a href="tel:+6287754101365" class="btn btn-outline">📞 Telepon Langsung</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">My<span>Republic</span></a>
+      <p>Solusi internet cepat dan stabil untuk rumah dan bisnis Anda. Fiber optic terpercaya.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Paket</h5>
+      <ul>
+        <li><a href="#paket">RING 10 Mbps</a></li>
+        <li><a href="#paket">ECO 15 Mbps</a></li>
+        <li><a href="#paket">NEO 200 Mbps</a></li>
+        <li><a href="#paket">ULTRA 1 Gbps</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Kontak</h5>
+      <ul>
+        <li><a href="https://wa.me/6287754101365">WhatsApp: 0877-5410-1365</a></li>
+        <li><a href="tel:+6287754101365">Telepon Dani</a></li>
+        <li><a href="#paket">Cek Paket</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MyRepublic — Sales: Dani · 0877 5410 1365</span>
+    <span style="color:rgba(255,255,255,0.3)">Jember, Jawa Timur</span>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a class="wa-fab" href="https://wa.me/6287754101365" aria-label="Chat WhatsApp">💬</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
